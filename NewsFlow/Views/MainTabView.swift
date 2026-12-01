@@ -1,0 +1,33 @@
+//
+//  ContentView.swift
+//  NewsFlow
+//
+//  Created by Maksym Yakymchuk on 01.12.2026.
+//
+
+import SwiftUI
+
+struct MainTabView: View {
+    var body: some View {
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("News", systemImage: "newspaper")
+                }
+            
+            CategoriesView()
+                .tabItem {
+                    Label("Categories", systemImage: "square.grid.2x2")
+                }
+            
+            FavoritesView()
+                .tabItem {
+                    Label("Favorites", systemImage: "star")
+                }
+        }
+    }
+}
+
+#Preview {
+    MainTabView()
+}

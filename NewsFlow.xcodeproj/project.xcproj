@@ -38,7 +38,10 @@
           "kind": "group",
           "path": "Views",
           "children": [
-            { "path": "ContentView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "MainTabView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "HomeView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "CategoriesView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "FavoritesView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
           ],
         },
       ],
