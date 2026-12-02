@@ -21,8 +21,16 @@
           "children": [
             { "path": "NewsFlowApp.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
           ],
+        }, {
+          "kind": "group",
+          "path": "Models",
+          "children": [
+            { "path": "NewsResponse.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "Article.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "Source.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "NewCategory.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+          ],
         },
-        { "kind": "group", "path": "Models" },
         { "kind": "group", "path": "Networking" },
         { "kind": "group", "path": "Persistence" },
         {
