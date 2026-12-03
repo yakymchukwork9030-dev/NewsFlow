@@ -55,9 +55,14 @@
           "children": [
             { "path": "NewsService.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
           ],
-        },
-        { "kind": "group", "path": "ViewModels" },
-        {
+        }, {
+          "kind": "group",
+          "path": "ViewModels",
+          "children": [
+            { "path": "ViewState.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "HomeViewModel.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+          ],
+        }, {
           "kind": "group",
           "path": "Views",
           "children": [
