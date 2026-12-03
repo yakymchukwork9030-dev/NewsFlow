@@ -12,6 +12,7 @@ struct HomeView: View {
         NavigationStack {
             Text("Laters news")
                 .navigationTitle("News")
+
         }
     }
 }
