@@ -39,6 +39,7 @@
             { "path": "Endpoint.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
             { "path": "APIConfiguration.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
             { "path": "NetworkError.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "NetworkManager.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
           ],
         },
         { "kind": "group", "path": "Persistence" },
