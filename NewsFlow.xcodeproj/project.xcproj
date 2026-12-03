@@ -49,8 +49,13 @@
           "children": [
             { "path": "Assets.xcassets", "target-membership": [ "NewsFlow/resources" ] },
           ],
+        }, {
+          "kind": "group",
+          "path": "Services",
+          "children": [
+            { "path": "NewsService.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+          ],
         },
-        { "kind": "group", "path": "Services" },
         { "kind": "group", "path": "ViewModels" },
         {
           "kind": "group",
