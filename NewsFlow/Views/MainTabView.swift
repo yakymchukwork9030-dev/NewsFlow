@@ -10,7 +10,7 @@ import SwiftUI
 struct MainTabView: View {
     var body: some View {
         TabView {
-            HomeView()
+            HomeView(newsService: NewsService())
                 .tabItem {
                     Label("News", systemImage: "newspaper")
                 }
