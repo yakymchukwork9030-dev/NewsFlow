@@ -8,12 +8,12 @@
 import Foundation
 
 struct Article: Decodable, Identifiable {
-    
-    var id: String{
+
+    var id: String {
         url.absoluteString
     }
-    
-    let autor: String?
+
+    let author: String?
     let title: String
     let description: String?
     let url: URL

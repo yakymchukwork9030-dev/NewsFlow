@@ -41,9 +41,14 @@
             { "path": "NetworkError.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
             { "path": "NetworkManager.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
           ],
-        },
-        { "kind": "group", "path": "Persistence" },
-        {
+        }, {
+          "kind": "group",
+          "path": "Persistence",
+          "children": [
+            { "path": "FavoriteArticle.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+            { "path": "FavoritesStorage.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+          ],
+        }, {
           "kind": "group",
           "path": "Resources",
           "children": [
@@ -72,6 +77,7 @@
               "path": "Components",
               "children": [
                 { "path": "ArticleRowView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+                { "path": "ArticleListView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
               ],
             },
             { "path": "MainTabView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },

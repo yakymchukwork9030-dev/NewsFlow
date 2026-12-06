@@ -11,6 +11,8 @@ import SwiftUI
 struct ArticleRowView: View {
 
     let article: Article
+    let isFavorite: Bool
+    let onFavoriteTap: () -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -42,10 +44,27 @@ struct ArticleRowView: View {
             }
 
             Spacer(minLength: 0)
+            
+            favoriteButton
         }
         .padding(.vertical, 6)
     }
 
+    // MARK: - Favorite Button
+
+    private var favoriteButton: some View {
+
+        Button(action: onFavoriteTap) {
+
+            Image(systemName: isFavorite ? "heart.fill" : "heart")
+                .font(.system(size: 22))
+                .foregroundStyle(isFavorite ? Color.red : Color.secondary)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
+    }
     // MARK: - Article Image
 
     private var articleImage: some View {

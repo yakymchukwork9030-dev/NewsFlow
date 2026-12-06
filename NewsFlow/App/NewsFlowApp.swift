@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct NewsFlowApp: App {
@@ -13,5 +14,6 @@ struct NewsFlowApp: App {
         WindowGroup {
             MainTabView()
         }
+        .modelContainer(for: FavoriteArticle.self)
     }
 }

@@ -60,10 +60,7 @@ struct HomeView: View {
     }
 
     private var articlesList: some View {
-        List(viewModel.articles) { article in
-            ArticleRowView(article: article)
-        }
-        .listStyle(.plain)
+        ArticleListView(articles: viewModel.articles)
     }
 
     // MARK: - Error

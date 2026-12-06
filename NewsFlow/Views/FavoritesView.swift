@@ -6,16 +6,44 @@
 //
 
 import SwiftUI
+import SwiftData
 
+@MainActor
 struct FavoritesView: View {
+
+    @Query(sort: \FavoriteArticle.savedAt,order: .reverse)
+    
+    private var favorites: [FavoriteArticle]
+
     var body: some View {
+
         NavigationStack {
-            Text("Laters news")
-                .navigationTitle("Favorites News")
+            content
+                .navigationTitle("Favorites")
         }
     }
-}
 
-#Preview {
-    FavoritesView()
+    // MARK: - Content
+
+    @ViewBuilder
+    private var content: some View {
+
+        if articles.isEmpty {
+
+            ContentUnavailableView(
+                "No Favorites",
+                systemImage: "heart",
+                description: Text("Your saved articles will appear here."))
+
+        } else {
+
+            ArticleListView(articles: articles)
+        }
+    }
+
+    private var articles: [Article] {
+        favorites.compactMap {
+            $0.toArticle()
+        }
+    }
 }
