@@ -15,7 +15,7 @@ struct MainTabView: View {
                     Label("News", systemImage: "newspaper")
                 }
             
-            CategoriesView()
+            CategoriesView(newsService: NewsService())
                 .tabItem {
                     Label("Categories", systemImage: "square.grid.2x2")
                 }

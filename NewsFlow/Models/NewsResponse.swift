@@ -7,8 +7,58 @@
 
 import Foundation
 
+import Foundation
+
 struct NewsResponse: Decodable {
+
     let status: String
     let totalResults: Int
     let articles: [Article]
+
+    private enum CodingKeys: String, CodingKey {
+        case status
+        case totalResults
+        case articles
+    }
+    init(from decoder: Decoder) throws {
+
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        status = try container.decode(String.self,forKey: .status)
+
+        totalResults = try container.decode(Int.self,forKey: .totalResults)
+
+        let decodedArticles = try container.decode([DecodedArticle].self,forKey: .articles)
+
+        let validArticles = decodedArticles.compactMap {
+            try? $0.result.get()
+        }
+
+        if validArticles.isEmpty,
+           let first = decodedArticles.first,
+           case .failure(let error) = first.result {
+
+            throw error
+        }
+
+        articles = validArticles
+    }
+
+    private struct DecodedArticle: Decodable {
+
+        let result: Result<Article, Error>
+
+        init(from decoder: Decoder) {
+
+            do {
+                result = .success(try Article(from: decoder))
+            } catch {
+                result = .failure(error)
+
+                #if DEBUG
+                print("⚠️ Skipped article:", error)
+                #endif
+            }
+        }
+    }
 }
