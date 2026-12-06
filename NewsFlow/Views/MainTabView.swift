@@ -23,7 +23,7 @@ struct MainTabView: View {
             
             FavoritesView()
                 .tabItem {
-                    Label("Favorites", systemImage: "star")
+                    Label("Favorites", systemImage: "heart.fill")
                 }
         }
     }

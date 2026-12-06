@@ -117,9 +117,10 @@ struct ArticleRowView: View {
                 placeholder
             }
         }
-        .frame(width: 100, height: 100)
+        .frame(width: 86, height: 86)
         .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityHidden(true)
     }
 
     // MARK: - Placeholder

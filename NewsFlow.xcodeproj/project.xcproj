@@ -11,6 +11,18 @@
     ],
   },
   "files": [
+    {
+      "kind": "group",
+      "path": "Screenshots",
+      "children": [
+        { "path": "article.png", "target-membership": [ "NewsFlow/resources" ] },
+        { "path": "categories.png", "target-membership": [ "NewsFlow/resources" ] },
+        { "path": "favorites.png", "target-membership": [ "NewsFlow/resources" ] },
+        { "path": "home.png", "target-membership": [ "NewsFlow/resources" ] },
+        { "path": "search.png", "target-membership": [ "NewsFlow/resources" ] },
+      ],
+    },
+    { "path": "README.md", "target-membership": [ "NewsFlowTests/resources" ] },
     { "path": "Configuration/Info.plist" },
     { "path": "Configuration/Config.xcconfig", "target-membership": [ "NewsFlowTests/resources" ] },
     {
