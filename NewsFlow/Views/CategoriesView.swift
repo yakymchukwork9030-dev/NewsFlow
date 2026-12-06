@@ -22,7 +22,6 @@ struct CategoriesView: View {
         _viewModel = State( initialValue: CategoriesViewModel(newsService: newsService))
     }
 
-    // MARK: - Body
     var body: some View {
 
         let trigger = LoadTrigger(category: viewModel.selectedCategory,retryCount: retryCount)
@@ -91,22 +90,34 @@ struct CategoriesView: View {
             articlesList
 
         case .empty:
-            ContentUnavailableView(
-                "No News",
-                systemImage: "newspaper",
-                description: Text("No articles available in this category."))
+            ArticleListView(articles: [])
+                .overlay {
+                    ContentUnavailableView( "No News",
+                        systemImage: "newspaper",
+                        description: Text(
+                            "No articles available in this category."))
+                    .allowsHitTesting(false)
+                }
+                .scrollBounceBehavior(.always)
+                .refreshable { await viewModel.refresh()}
 
         case .error(let message):
             errorView(message: message)
         }
     }
 
-    // MARK: - Articles List
     private var articlesList: some View {
 
-        ArticleListView(articles: viewModel.articles)
+        ArticleListView(
+            articles: viewModel.articles,
+            nextPage: viewModel.nextPage,
+            isLoadingMore: viewModel.isLoadingMore,
+            paginationError: viewModel.paginationError,
+            onLoadMore: { await viewModel.loadMore()})
+        .refreshable {
+            await viewModel.refresh()
+        }
     }
-
     // MARK: - Error View
 
     private func errorView(message: String) -> some View {

@@ -48,11 +48,15 @@ struct HomeView: View {
             articlesList
 
         case .empty:
-            ContentUnavailableView(
-                "No News",
-                systemImage: "magnifyingglass",
-                description: Text("No articles found.")
-            )
+            ArticleListView(articles: [])
+                .overlay {
+                    ContentUnavailableView("No News",
+                        systemImage: "magnifyingglass",
+                        description: Text("No articles found."))
+                    .allowsHitTesting(false)
+                }
+                .scrollBounceBehavior(.always)
+                .refreshable { await viewModel.refresh()}
 
         case .error(let message):
             errorView(message: message)
@@ -60,7 +64,17 @@ struct HomeView: View {
     }
 
     private var articlesList: some View {
-        ArticleListView(articles: viewModel.articles)
+
+        ArticleListView(
+            articles: viewModel.articles,
+            nextPage: viewModel.nextPage,
+            isLoadingMore: viewModel.isLoadingMore,
+            paginationError: viewModel.paginationError,
+            onLoadMore: { await viewModel.loadMore()})
+        
+        .refreshable {
+            await viewModel.refresh()
+        }
     }
 
     // MARK: - Error

@@ -73,4 +73,18 @@ final class FavoritesStorage {
             throw error
         }
     }
+    
+    func fetchAll() throws -> [FavoriteArticle] {
+
+        let descriptor = FetchDescriptor<FavoriteArticle>(
+            sortBy: [
+                SortDescriptor(
+                    \FavoriteArticle.savedAt,
+                    order: .reverse
+                )
+            ]
+        )
+
+        return try modelContext.fetch(descriptor)
+    }
 }

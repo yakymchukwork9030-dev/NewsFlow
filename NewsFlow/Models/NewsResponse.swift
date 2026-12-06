@@ -14,6 +14,7 @@ struct NewsResponse: Decodable {
     let status: String
     let totalResults: Int
     let articles: [Article]
+    let receivedArticleCount: Int
 
     private enum CodingKeys: String, CodingKey {
         case status
@@ -29,6 +30,8 @@ struct NewsResponse: Decodable {
         totalResults = try container.decode(Int.self,forKey: .totalResults)
 
         let decodedArticles = try container.decode([DecodedArticle].self,forKey: .articles)
+        
+        receivedArticleCount = decodedArticles.count
 
         let validArticles = decodedArticles.compactMap {
             try? $0.result.get()
@@ -40,8 +43,10 @@ struct NewsResponse: Decodable {
 
             throw error
         }
-
+        
         articles = validArticles
+
+     
     }
 
     private struct DecodedArticle: Decodable {
@@ -55,9 +60,6 @@ struct NewsResponse: Decodable {
             } catch {
                 result = .failure(error)
 
-                #if DEBUG
-                print("⚠️ Skipped article:", error)
-                #endif
             }
         }
     }
