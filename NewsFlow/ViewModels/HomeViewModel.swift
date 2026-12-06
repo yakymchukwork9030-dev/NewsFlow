@@ -1,10 +1,3 @@
-//
-//  HomeViewModel.swift
-//  NewsFlow
-//
-//  Created by Maksym Yakymchuk on 03.12.2026.
-//
-
 import Foundation
 import Observation
 
@@ -12,41 +5,61 @@ import Observation
 @Observable
 final class HomeViewModel {
 
-
     private(set) var articles: [Article] = []
     private(set) var state: ViewState = .idle
 
-    private let newsService: any NewsServiceProtocol
+    var searchText: String = ""
 
+    private let newsService: any NewsServiceProtocol
 
     init(newsService: any NewsServiceProtocol) {
         self.newsService = newsService
     }
 
-    // MARK: - Methods
+    // MARK: - Func
 
-    func loadNews() async {
+    func loadNews(query: String) async {
 
-        guard state != .loading else { return }
+        guard !Task.isCancelled,
+              query == searchText else { return }
+
+        let trimmedQuery = query.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        )
 
         state = .loading
 
         do {
-            let response = try await newsService.fetchTopHeadlines(
-                category: nil,
-                page: 1
-            )
+            let response: NewsResponse
+
+            if trimmedQuery.isEmpty {
+                response = try await newsService.fetchTopHeadlines(category: nil, page: 1)
+
+            } else {
+                try await Task.sleep(for: .milliseconds(400))
+
+                try Task.checkCancellation()
+                guard query == searchText else { return }
+
+                response = try await newsService.searchNews(query: trimmedQuery, page: 1)
+            }
 
             try Task.checkCancellation()
 
+            guard query == searchText else { return }
+
             articles = response.articles
+
             state = articles.isEmpty ? .empty : .content
 
         } catch is CancellationError {
 
-            state = articles.isEmpty ? .idle : .content
+            return
 
         } catch {
+
+            guard !Task.isCancelled,
+                  query == searchText else { return }
 
             state = .error(error.localizedDescription)
         }

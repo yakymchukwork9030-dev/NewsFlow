@@ -11,7 +11,7 @@
     ],
   },
   "files": [
-    { "path": "Configuration/Info.plist", "target-membership": [ "NewsFlowTests/resources" ] },
+    { "path": "Configuration/Info.plist" },
     { "path": "Configuration/Config.xcconfig", "target-membership": [ "NewsFlowTests/resources" ] },
     {
       "kind": "group",

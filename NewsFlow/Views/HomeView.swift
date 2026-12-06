@@ -1,35 +1,40 @@
-//
-//  HomeView.swift
-//  NewsFlow
-//
-//  Created by Maksym Yakymchuk on 02.12.2026.
-//
-
 import SwiftUI
 
 @MainActor
 struct HomeView: View {
-    @State private var viewModel: HomeViewModel
 
-    init(newsService: any NewsServiceProtocol) {
-        _viewModel = State(initialValue: HomeViewModel(newsService: newsService))
+    @State private var viewModel: HomeViewModel
+    @State private var retryCount = 0
+
+    private struct LoadTrigger: Equatable {
+        let query: String
+        let retryCount: Int
     }
 
-    // MARK: - Body
-
+    init(newsService: any NewsServiceProtocol) {
+        _viewModel = State( initialValue: HomeViewModel(newsService: newsService))
+    }
     var body: some View {
+
+        @Bindable var viewModel = self.viewModel
+
+        let trigger = LoadTrigger(
+            query: viewModel.searchText,
+            retryCount: retryCount
+        )
+
         NavigationStack {
             content
                 .navigationTitle("News")
+                .searchable(
+                    text: $viewModel.searchText,
+                    prompt: "Search news"
+                )
         }
-        .task {
-            if viewModel.state == .idle {
-                await viewModel.loadNews()
-            }
+        .task(id: trigger) {
+            await viewModel.loadNews(query: trigger.query)
         }
     }
-
-    // MARK: - Content
 
     @ViewBuilder
     private var content: some View {
@@ -45,16 +50,14 @@ struct HomeView: View {
         case .empty:
             ContentUnavailableView(
                 "No News",
-                systemImage: "newspaper",
-                description: Text("No articles available.")
+                systemImage: "magnifyingglass",
+                description: Text("No articles found.")
             )
 
         case .error(let message):
             errorView(message: message)
         }
     }
-
-    // MARK: - Articles List
 
     private var articlesList: some View {
         List(viewModel.articles) { article in
@@ -63,9 +66,10 @@ struct HomeView: View {
         .listStyle(.plain)
     }
 
-    // MARK: - Error View
+    // MARK: - Error
 
     private func errorView(message: String) -> some View {
+
         ContentUnavailableView {
 
             Label(
@@ -80,9 +84,7 @@ struct HomeView: View {
         } actions: {
 
             Button("Try Again") {
-                Task {
-                    await viewModel.loadNews()
-                }
+                retryCount += 1
             }
             .buttonStyle(.borderedProminent)
         }
