@@ -13,38 +13,61 @@ struct ArticleRowView: View {
     let article: Article
     let isFavorite: Bool
     let onFavoriteTap: () -> Void
+    let onArticleTap: () -> Void
 
     var body: some View {
+
         HStack(alignment: .top, spacing: 12) {
-            articleImage
 
-            VStack(alignment: .leading, spacing: 6) {
+            Button(action: onArticleTap) {
 
-                Text(article.title)
-                    .font(.headline)
-                    .lineLimit(3)
+                HStack(alignment: .top, spacing: 12) {
 
-                if let description = article.description {
-                    Text(description)
-                        .font(.subheadline)
+                    articleImage
+
+                    VStack(alignment: .leading, spacing: 6) {
+
+                        Text(article.title)
+                            .font(.headline)
+                            .foregroundStyle(Color.primary)
+                            .lineLimit(3)
+
+                        if let description = article.description {
+
+                            Text(description)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                        }
+
+                        Text(article.source.name)
+                            .font(.caption)
+                            .fontWeight(.medium)
+                            .foregroundStyle(Color.blue)
+
+                        Text(
+                            article.publishedAt,
+                            format: .dateTime
+                                .day()
+                                .month(.abbreviated)
+                                .year()
+                        )
+                        .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(2)
+                    }
+
+                    Spacer(minLength: 0)
                 }
-
-                Text(article.source.name)
-                    .font(.caption)
-                    .fontWeight(.medium)
-
-                Text(article.publishedAt, format: .dateTime
-                    .day()
-                    .month(.abbreviated)
-                    .year())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                .frame(
+                    maxWidth: .infinity,
+                    alignment: .leading
+                )
+                .contentShape(Rectangle())
+                .foregroundStyle(.primary)
             }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color.primary)
 
-            Spacer(minLength: 0)
-            
             favoriteButton
         }
         .padding(.vertical, 6)

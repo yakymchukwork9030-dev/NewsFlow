@@ -78,6 +78,7 @@
               "children": [
                 { "path": "ArticleRowView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
                 { "path": "ArticleListView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
+                { "path": "SafariView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },
               ],
             },
             { "path": "MainTabView.swift", "target-membership": [ "NewsFlow/compile-sources" ] },

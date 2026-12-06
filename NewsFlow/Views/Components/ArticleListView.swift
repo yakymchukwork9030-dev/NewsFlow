@@ -29,6 +29,7 @@ struct ArticleListView: View {
 
     @State private var showError = false
     @State private var errorMessage = ""
+    @State private var selectedArticle: Article?
 
     // MARK: - Body
 
@@ -44,7 +45,13 @@ struct ArticleListView: View {
                 ArticleRowView(
                     article: article,
                     isFavorite: favoriteURLs.contains(article.id),
-                    onFavoriteTap: { toggleFavorite(article) })
+                    onFavoriteTap: {
+                        toggleFavorite(article)
+                    },
+                    onArticleTap: {
+                        openArticle(article)
+                    }
+                )
             }
 
             if let page = nextPage,
@@ -53,13 +60,34 @@ struct ArticleListView: View {
             }
         }
         .listStyle(.plain)
+        .fullScreenCover(item: $selectedArticle) { article in
+
+            SafariView(url: article.url)
+                .ignoresSafeArea()
+        }
         .alert("Something went wrong",isPresented: $showError) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage)
         }
     }
+    // MARK: - Open Article
 
+    private func openArticle(_ article: Article) {
+
+        guard let scheme = article.url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http",
+              let host = article.url.host,
+              !host.isEmpty else {
+
+            errorMessage = "Invalid article URL"
+            showError = true
+
+            return
+        }
+
+        selectedArticle = article
+    }
     // MARK: - Pagination Footer
 
     private func paginationFooter(page: Int,onLoadMore: @escaping @MainActor () async -> Void) -> some View {
