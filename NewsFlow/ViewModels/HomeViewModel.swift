@@ -196,12 +196,6 @@ final class HomeViewModel {
         let availableResults = min( response.totalResults, maximumResults)
 
         hasMorePages = response.receivedArticleCount > 0 && currentPage * pageSize < availableResults
-        print("📄 Current page: \(currentPage)")
-        print("🌍 Total results: \(response.totalResults)")
-        print("📦 Received: \(response.receivedArticleCount)")
-        print("✅ Decoded: \(response.articles.count)")
-        print("📰 Total loaded: \(articles.count)")
-        print("➡️ Has more pages: \(hasMorePages)")
     }
     
     // MARK: - Remove Duplicates

@@ -60,6 +60,7 @@ struct ArticleListView: View {
             }
         }
         .listStyle(.plain)
+        .scrollBounceBehavior(.always)
         .fullScreenCover(item: $selectedArticle) { article in
 
             SafariView(url: article.url)

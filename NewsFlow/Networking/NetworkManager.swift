@@ -74,7 +74,6 @@ final class NetworkManager {
         do {
             return try decoder.decode(type, from: data)
         } catch {
-            print("❌ Decoding error:", String(reflecting: error))
             throw NetworkError.decodingError(error)
         }
     }

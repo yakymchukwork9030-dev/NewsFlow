@@ -35,7 +35,7 @@ enum NetworkError: LocalizedError {
             return "Failed to decode news data"
 
         case .transportError:
-            return "Network connection failed∫"
+            return "Network connection failed"
         }
     }
 }

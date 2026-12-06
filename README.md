@@ -85,7 +85,7 @@ Saved articles remain available after restarting the application and can be view
 1. Clone the repository.
 2. Open NewsFlow.xcodeproj in Xcode.
 3. Obtain a free API key from https://newsapi.org.
-4. Create a Secrets.xcconfig file inside the Config directory.
+4. Create a Secrets.xcconfig file inside the Configuration directory.
 5. Add your API key:
 
 ```xcconfig

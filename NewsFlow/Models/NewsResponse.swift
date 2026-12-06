@@ -7,8 +7,6 @@
 
 import Foundation
 
-import Foundation
-
 struct NewsResponse: Decodable {
 
     let status: String
